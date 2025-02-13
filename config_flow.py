@@ -5,7 +5,7 @@ from homeassistant import config_entries
 from homeassistant.const import CONF_URL, CONF_SCAN_INTERVAL
 import voluptuous as vol
 
-class HeatPumpMonitorConfigFlow(config_entries.ConfigFlow, domain="heat_pump_monitor"):
+class HeatPumpMonitorConfigFlow(config_entries.ConfigFlow, domain="ha_rdz_pdc_config"):
     """Handle a config flow."""
 
     VERSION = 1

@@ -35,7 +35,7 @@ from homeassistant.helpers.update_coordinator import (
 )
 
 _LOGGER = logging.getLogger(__name__)
-DOMAIN = "heat_pump_monitor"
+DOMAIN = "ha_rdz_pdc_config"
 DEFAULT_SCAN_INTERVAL = 3
 
 PLATFORMS = ["sensor", "binary_sensor"]

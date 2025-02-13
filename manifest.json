@@ -1,6 +1,6 @@
 
 {
-  "domain": "heat_pump_monitor",
+  "domain": "ha_rdz_pdc_config",
   "name": "Heat Pump Monitor",
   "documentation": "https://github.com/your_username/heat_pump_monitor",
   "dependencies": [],
