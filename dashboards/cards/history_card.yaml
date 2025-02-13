@@ -1,0 +1,26 @@
+cards:
+  - type: heading
+    heading: History
+  - title: History
+    type: history-graph
+    hours_to_show: 3
+    entities:
+      - binary_sensor.heat_pump_alarm
+      - sensor.heat_pump_auxiliary_heater_2
+      - binary_sensor.heat_pump_auxiliary_heater
+      - binary_sensor.heat_pump_cooling
+      - binary_sensor.heat_pump_dhw_mode
+      - sensor.heat_pump_dhw_setpoint
+      - sensor.heat_pump_dhw_temperature_t3
+      - binary_sensor.heat_pump_disabled_prod
+      - sensor.heat_pump_water_temperature_t1
+      - sensor.heat_pump_inlet_setpoint_temperature
+      - sensor.heat_pump_outdoor_temperature_t4
+      - sensor.heat_pump_water_temperature_t2
+      - binary_sensor.heat_pump_heating
+      - binary_sensor.heat_pump_sce
+      - binary_sensor.heat_pump_standby
+      - sensor.heat_pump_system_setpoint_temperature
+      - binary_sensor.heat_pump_pump
+      - sensor.heat_pump_water_setpoint
+      - binary_sensor.heat_pump_working
