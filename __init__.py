@@ -25,8 +25,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
     CONF_URL,
     CONF_SCAN_INTERVAL,
-    UnitOfTemperature,
-    TIME_HOURS,
+    UnitOfTemperature
 )
 from homeassistant.helpers.update_coordinator import (
     CoordinatorEntity,
