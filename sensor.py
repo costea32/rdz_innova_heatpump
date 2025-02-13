@@ -9,7 +9,7 @@ from homeassistant.components.sensor import (
 from homeassistant.const import UnitOfTemperature, UnitOfTime
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from RDZ_PDC import DOMAIN, HeatPumpDataCoordinator
+from ha_rdz_pdc_config import DOMAIN, HeatPumpDataCoordinator
 
 async def async_setup_entry(hass, entry, async_add_entities):
     """Set up sensors."""
