@@ -1,5 +1,5 @@
 """
-Place this code in custom_components/heat_pump_monitor/sensor.py
+Place this code in custom_components/ha_rdz_pdc_config/sensor.py
 """
 from homeassistant.components.sensor import (
     SensorEntity,
@@ -7,9 +7,8 @@ from homeassistant.components.sensor import (
     SensorStateClass,
 )
 from homeassistant.const import UnitOfTemperature, UnitOfTime
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from . import DOMAIN, HeatPumpDataCoordinator
+from . import DOMAIN, HeatPumpEntity
 
 async def async_setup_entry(hass, entry, async_add_entities):
     """Set up sensors."""
@@ -31,13 +30,12 @@ async def async_setup_entry(hass, entry, async_add_entities):
     ]
     async_add_entities(entities)
 
-class HeatPumpTemperatureSensor(CoordinatorEntity, SensorEntity):
+class HeatPumpTemperatureSensor(HeatPumpEntity, SensorEntity):
     """Temperature sensor for heat pump."""
 
     def __init__(self, coordinator, sensor_type, name):
         """Initialize the sensor."""
-        super().__init__(coordinator)
-        self.sensor_type = sensor_type
+        super().__init__(coordinator, sensor_type)
         self._attr_name = f"Heat Pump {name}"
         self._attr_unique_id = f"{DOMAIN}_{sensor_type}"
         self._attr_device_class = SensorDeviceClass.TEMPERATURE
@@ -49,13 +47,12 @@ class HeatPumpTemperatureSensor(CoordinatorEntity, SensorEntity):
         """Return the state of the sensor."""
         return self.coordinator.data.get(self.sensor_type)
 
-class HeatPumpTimeSensor(CoordinatorEntity, SensorEntity):
+class HeatPumpTimeSensor(HeatPumpEntity, SensorEntity):
     """Time sensor for heat pump operation hours."""
 
     def __init__(self, coordinator, sensor_type, name):
         """Initialize the sensor."""
-        super().__init__(coordinator)
-        self.sensor_type = sensor_type
+        super().__init__(coordinator, sensor_type)
         self._attr_name = f"Heat Pump {name}"
         self._attr_unique_id = f"{DOMAIN}_{sensor_type}"
         self._attr_device_class = SensorDeviceClass.DURATION
@@ -65,17 +62,15 @@ class HeatPumpTimeSensor(CoordinatorEntity, SensorEntity):
     @property
     def native_value(self):
         """Return the state of the sensor."""
-        # Convert the value from hours to seconds for Home Assistant
-        hours = self.coordinator.data.get(self.sensor_type, 0)
-        return hours
+        # Return the hours value directly
+        return self.coordinator.data.get(self.sensor_type, 0)
 
-class HeatPumpVersionSensor(CoordinatorEntity, SensorEntity):
+class HeatPumpVersionSensor(HeatPumpEntity, SensorEntity):
     """Software version sensor for heat pump."""
 
     def __init__(self, coordinator, sensor_type, name):
         """Initialize the sensor."""
-        super().__init__(coordinator)
-        self.sensor_type = sensor_type
+        super().__init__(coordinator, sensor_type)
         self._attr_name = f"Heat Pump {name}"
         self._attr_unique_id = f"{DOMAIN}_{sensor_type}"
 

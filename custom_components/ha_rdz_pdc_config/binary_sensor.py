@@ -1,13 +1,12 @@
 """
-Place this code in custom_components/heat_pump_monitor/binary_sensor.py
+Place this code in custom_components/ha_rdz_pdc_config/binary_sensor.py
 """
 from homeassistant.components.binary_sensor import (
     BinarySensorEntity,
     BinarySensorDeviceClass,
 )
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from . import DOMAIN, HeatPumpDataCoordinator
+from . import DOMAIN, HeatPumpEntity
 
 async def async_setup_entry(hass, entry, async_add_entities):
     """Set up binary sensors."""
@@ -27,13 +26,12 @@ async def async_setup_entry(hass, entry, async_add_entities):
     ]
     async_add_entities(entities)
 
-class HeatPumpOperatingBinarySensor(CoordinatorEntity, BinarySensorEntity):
+class HeatPumpOperatingBinarySensor(HeatPumpEntity, BinarySensorEntity):
     """Binary sensor for heat pump operation states."""
 
     def __init__(self, coordinator, sensor_type, name, device_class):
         """Initialize the binary sensor."""
-        super().__init__(coordinator)
-        self.sensor_type = sensor_type
+        super().__init__(coordinator, sensor_type)
         self._attr_name = f"Heat Pump {name}"
         self._attr_unique_id = f"{DOMAIN}_{sensor_type}"
         self._attr_device_class = device_class
