@@ -197,12 +197,12 @@ class HeatPumpDataCoordinator(DataUpdateCoordinator):
 
             # Prepare form data
             form_data = {
-                "Key": "watersetpoint",
+                "Key": "dhwsetpoint",
                 "Value": str(temperature),
                 "manual": duration
             }
 
-            _LOGGER.debug(f"Setting watersetpoint to {temperature} with duration {duration}")
+            _LOGGER.debug(f"Setting dhwsetpoint to {temperature} with duration {duration}")
 
             async with aiohttp.ClientSession() as session:
                 async with session.post(
