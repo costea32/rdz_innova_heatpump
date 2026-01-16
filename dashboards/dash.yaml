@@ -1,0 +1,124 @@
+views:
+  - title: Home
+    sections:
+      - type: grid
+        cards:
+          - show_name: true
+            show_icon: true
+            type: button
+            tap_action:
+              action: none
+            entity: binary_sensor.heat_pump_alarm
+            icon: mdi:alarm-light
+            show_state: true
+          - show_name: true
+            show_icon: true
+            type: button
+            tap_action:
+              action: none
+            entity: binary_sensor.heat_pump_heating
+          - show_name: true
+            show_icon: true
+            type: button
+            tap_action:
+              action: toggle
+            entity: binary_sensor.heat_pump_cooling
+            icon: mdi:snowflake
+          - show_name: true
+            show_icon: true
+            type: button
+            tap_action:
+              action: toggle
+            entity: binary_sensor.heat_pump_sce
+            icon: mdi:water-pump
+          - show_name: true
+            show_icon: true
+            type: button
+            entity: binary_sensor.heat_pump_standby
+        column_span: 2
+      - type: grid
+        cards:
+          - type: thermostat
+            entity: climate.boiler_temperature
+            show_current_as_primary: true
+            features:
+              - style: icons
+                type: climate-preset-modes
+                preset_modes:
+                  - comfort
+                  - eco
+                  - sleep
+                  - activity
+            grid_options:
+              columns: 6
+              rows: 4
+          - type: thermostat
+            entity: climate.heat_pump_water_temperature
+            features:
+              - type: climate-hvac-modes
+                hvac_modes:
+                  - heat
+                  - cool
+                  - 'off'
+            grid_options:
+              columns: 6
+              rows: 4
+      - type: grid
+        cards:
+          - title: History
+            type: history-graph
+            hours_to_show: 24
+            entities:
+              - entity: sensor.heat_pump_auxiliary_heater_2
+              - entity: binary_sensor.heat_pump_auxiliary_heater
+              - entity: binary_sensor.heat_pump_dhw_mode
+              - entity: sensor.heat_pump_dhw_setpoint
+              - entity: sensor.heat_pump_dhw_temperature_t3
+              - entity: sensor.heat_pump_water_temperature_t1
+              - entity: sensor.heat_pump_outdoor_temperature_t4
+              - entity: sensor.heat_pump_system_setpoint_temperature
+              - entity: binary_sensor.heat_pump_pump
+              - entity: sensor.heat_pump_water_setpoint
+              - entity: binary_sensor.heat_pump_working
+              - entity: sensor.heat_pump_inflow_temperature_t1
+              - entity: sensor.heat_pump_outflow_temperature_t2
+              - entity: binary_sensor.heat_pump_water_pump
+              - entity: sensor.heat_pump_system_setpoint_temperature
+              - entity: sensor.heat_pump_inlet_setpoint_temperature
+              - entity: sensor.t_puffer_temperature
+              - entity: switch.puffer_heater_relay_switch_0
+              - entity: sensor.deye_12_external_power
+              - entity: switch.boiler_heater_relay_switch_0
+            grid_options:
+              columns: 48
+              rows: auto
+        column_span: 4
+      - type: grid
+        cards:
+          - type: heading
+            heading: New section
+          - type: custom:scheduler-card
+            include:
+              - climate
+            exclude: []
+            grid_options:
+              columns: 12
+              rows: 4
+    cards: []
+  - type: sections
+    max_columns: 4
+    title: Schedules
+    path: schedules
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: New section
+          - type: tile
+            entity: schedule.bath_water_schedule
+            features_position: bottom
+            vertical: true
+            show_entity_picture: false
+            state_content:
+              - state
+              - next_event
