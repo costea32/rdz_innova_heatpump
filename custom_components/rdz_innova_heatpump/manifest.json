@@ -2,9 +2,9 @@
 {
   "domain": "rdz_innova_heatpump",
   "name": "Heat Pump Monitor",
-  "documentation": "https://github.com/your_username/heat_pump_monitor",
+  "documentation": "https://github.com/costea32/rdz_innova_heatpump",
   "dependencies": [],
-  "codeowners": ["@your_username"],
+  "codeowners": ["@costea32"],
   "requirements": [],
   "config_flow": true,
   "iot_class": "local_polling",
