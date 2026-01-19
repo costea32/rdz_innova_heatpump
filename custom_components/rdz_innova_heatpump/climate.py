@@ -1,5 +1,5 @@
 """
-Place this code in custom_components/ha_rdz_pdc_config/climate.py
+Place this code in custom_components/rdz_innova_heatpump/climate.py
 """
 import logging
 from typing import Any, Dict, List, Optional

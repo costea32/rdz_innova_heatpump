@@ -1,5 +1,5 @@
 """
-Place this code in custom_components/ha_rdz_pdc_config/binary_sensor.py
+Place this code in custom_components/rdz_innova_heatpump/binary_sensor.py
 """
 from homeassistant.components.binary_sensor import (
     BinarySensorEntity,

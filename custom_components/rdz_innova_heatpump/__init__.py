@@ -1,6 +1,6 @@
 """
 Custom integration for heat pump monitoring and control via web interface.
-Place this code in custom_components/ha_rdz_pdc_config/__init__.py
+Place this code in custom_components/rdz_innova_heatpump/__init__.py
 """
 import asyncio
 import logging
@@ -22,7 +22,7 @@ import voluptuous as vol
 import homeassistant.helpers.config_validation as cv
 
 _LOGGER = logging.getLogger(__name__)
-DOMAIN = "ha_rdz_pdc_config"
+DOMAIN = "rdz_innova_heatpump"
 DEFAULT_SCAN_INTERVAL = 3
 
 # Add climate to the platforms

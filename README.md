@@ -47,12 +47,12 @@ A custom Home Assistant integration for monitoring and controlling RDZ PDC heat 
 
 ### Step 1: Copy Integration Files
 
-Copy the `custom_components/ha_rdz_pdc_config` folder to your Home Assistant `custom_components` directory:
+Copy the `custom_components/rdz_innova_heatpump` folder to your Home Assistant `custom_components` directory:
 
 ```
 <config_directory>/
 └── custom_components/
-    └── ha_rdz_pdc_config/
+    └── rdz_innova_heatpump/
         ├── __init__.py
         ├── climate.py
         ├── sensor.py
@@ -166,7 +166,7 @@ The dashboard includes:
 
 ## Services
 
-### `ha_rdz_pdc_config.set_water_setpoint`
+### `rdz_innova_heatpump.set_water_setpoint`
 
 Manually set the heating water setpoint temperature.
 
@@ -177,7 +177,7 @@ Manually set the heating water setpoint temperature.
 
 **Example:**
 ```yaml
-service: ha_rdz_pdc_config.set_water_setpoint
+service: rdz_innova_heatpump.set_water_setpoint
 data:
   temperature: 45
   duration: forever
@@ -200,7 +200,7 @@ data:
 
 ## Technical Details
 
-- **Domain**: `ha_rdz_pdc_config`
+- **Domain**: `rdz_innova_heatpump`
 - **IoT Class**: Local Polling
 - **Platforms**: sensor, binary_sensor, climate, water_heater
 - **Configuration**: UI-based (config_flow)

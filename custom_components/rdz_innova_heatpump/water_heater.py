@@ -1,5 +1,5 @@
 """
-Place this code in custom_components/ha_rdz_pdc_config/water_heater.py
+Place this code in custom_components/rdz_innova_heatpump/water_heater.py
 """
 from homeassistant.components.water_heater import (
     WaterHeaterEntity,
